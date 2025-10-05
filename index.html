@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech for Care Dashboard Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <img src="techforcarelogo.jpg" alt="Tech for Care Logo">
+    <h1>Tech for Care</h1>
+  </div>
+  <div class="small">
+    Centralized Website to Support Orphanages and Old Age Homes with NGO Collaboration
+  </div>
+  <button id="toggleMode" class="btn secondary" style="margin-top:10px;">🌗 Toggle Mode</button>
+  <button id="viewHistory" class="btn" style="margin-top:10px;">📜 View History</button>
+</header>
+
+<div class="container">
+
+  <!-- Step 1: Login -->
+  <div id="loginStep" class="card">
+    <h3>Login / Signup (Demo)</h3>
+    <input id="demoName" placeholder="Enter any name/email" />
+    <input id="demoPassword" type="password" placeholder="Enter password" />
+    <button id="btnLogin" class="btn">Continue</button>
+  </div>
+
+  <!-- Step 2: Choose -->
+  <div id="choiceStep" class="card hidden">
+    <h3>Welcome, <span id="userName"></span>!</h3>
+    <p>Select your action:</p>
+    <button id="btnVolunteer" class="btn">Volunteer / Donor Dashboard</button>
+    <button id="btnSupport" class="btn secondary">Support Requests Dashboard</button>
+  </div>
+
+  <!-- Volunteer Dashboard -->
+  <div id="volDashboard" class="card hidden">
+    <h3>Support Requests</h3>
+    <input id="searchVol" placeholder="Search requests by keyword">
+    <select id="filterSectorVol">
+      <option value="">All Sectors</option>
+      <option value="Health">Health</option>
+      <option value="Food">Food</option>
+      <option value="Education">Education</option>
+      <option value="Others">Others</option>
+    </select>
+    <div id="volList"></div>
+
+    <h4>Offer Your Help</h4>
+    <input id="volName" placeholder="Your Name" />
+    <select id="volSector">
+      <option value="Health">Health</option>
+      <option value="Food">Food</option>
+      <option value="Education">Education</option>
+      <option value="Others">Others</option>
+    </select>
+    <textarea id="volMsg" placeholder="What can you offer?"></textarea>
+    <button id="submitOffer" class="btn">Submit Offer</button>
+
+    <button class="btn secondary" onclick="goBack('volDashboard')">Go Back</button>
+  </div>
+
+  <!-- Support Dashboard -->
+  <div id="supDashboard" class="card hidden">
+    <h3>Volunteer Offers</h3>
+    <input id="searchSup" placeholder="Search offers by keyword">
+    <select id="filterSectorSup">
+      <option value="">All Sectors</option>
+      <option value="Health">Health</option>
+      <option value="Food">Food</option>
+      <option value="Education">Education</option>
+      <option value="Others">Others</option>
+    </select>
+    <div id="supList"></div>
+
+    <h4>Request Support</h4>
+    <input id="reqName" placeholder="Orphanage / Old Age Home Name" />
+    <input id="reqLocation" placeholder="Location" />
+    <select id="reqSector">
+      <option value="Health">Health</option>
+      <option value="Food">Food</option>
+      <option value="Education">Education</option>
+      <option value="Others">Others</option>
+    </select>
+    <textarea id="reqMsg" placeholder="What do you need?"></textarea>
+    <button id="submitRequest" class="btn">Submit Request</button>
+
+    <button class="btn secondary" onclick="goBack('supDashboard')">Go Back</button>
+  </div>
+
+  <!-- History Section -->
+  <div id="historySection" class="card hidden">
+    <h3>📜 Full History</h3>
+    <div id="historyList"></div>
+    <button class="btn secondary" onclick="hideHistory()">Close History</button>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
